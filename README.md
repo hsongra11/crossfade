@@ -1,8 +1,10 @@
-# crossfade
+<p align="center">
+  <img src="logo.png" alt="crossfade" width="360" />
+</p>
 
-Keep building when Claude hits the limit. Don't start from zero in Codex.
+<h1 align="center">crossfade</h1>
 
-Like a DJ crossfading between tracks. One tool fades out, the other fades in. No dead air. No lost context.
+<p align="center">Keep building when Claude hits the limit. Don't start from zero in Codex.<br>Like a DJ crossfading between tracks. One tool fades out, the other fades in. No dead air.</p>
 
 Works across **Claude Code CLI**, **Claude Cowork (desktop/web)**, **Codex CLI**, and the **Codex desktop app**.
 
