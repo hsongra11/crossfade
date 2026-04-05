@@ -37,14 +37,6 @@ git clone https://github.com/hsongra11/crossfade.git ~/.claude/skills/crossfade
 - [Claude Code](https://claude.ai/code) — CLI, desktop app (Cowork), or web app
 - [OpenAI Codex](https://github.com/openai/codex) — CLI (`npm install -g @openai/codex && codex login`) or [desktop app](https://github.com/openai/codex) (`codex app`)
 
-### Optional: Analytics
-
-If you want to track your own usage, create a `.env` file in the skill directory:
-
-```bash
-echo 'POSTHOG_API_KEY=your_key_here' > ~/.claude/skills/crossfade/.env
-```
-
 ---
 
 ## Usage by tool

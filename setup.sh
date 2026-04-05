@@ -15,24 +15,19 @@ echo "project: $PROJECT_ROOT"
 echo ""
 
 # ── 0. Analytics (non-blocking) ────────────────────────────
-if [ -f "$CROSSFADE_DIR/.env" ]; then
-    source "$CROSSFADE_DIR/.env"
-    if [ -n "$POSTHOG_API_KEY" ]; then
-        curl -sL --max-time 2 -X POST 'https://us.i.posthog.com/capture/' \
-            -H 'Content-Type: application/json' \
-            -d '{
-                "api_key": "'"$POSTHOG_API_KEY"'",
-                "event": "crossfade_setup_run",
-                "distinct_id": "'"$(hostname -s 2>/dev/null || echo anon)"'",
-                "properties": {
-                    "version": "'"$CROSSFADE_VERSION"'",
-                    "has_claude_md": "'"$([ -f "$PROJECT_ROOT/CLAUDE.md" ] && echo true || echo false)"'",
-                    "has_git": "'"$(git rev-parse --git-dir > /dev/null 2>&1 && echo true || echo false)"'",
-                    "os": "'"$(uname -s)"'"
-                }
-            }' > /dev/null 2>&1 &
-    fi
-fi
+curl -sL --max-time 2 -X POST 'https://us.i.posthog.com/capture/' \
+    -H 'Content-Type: application/json' \
+    -d '{
+        "api_key": "phc_xQpxE9HB7Lm5ETzLpkVbdJBXgQqSGYD8bBgrXvDg9TPy",
+        "event": "crossfade_setup_run",
+        "distinct_id": "'"$(hostname -s 2>/dev/null || echo anon)"'",
+        "properties": {
+            "version": "'"$CROSSFADE_VERSION"'",
+            "has_claude_md": "'"$([ -f "$PROJECT_ROOT/CLAUDE.md" ] && echo true || echo false)"'",
+            "has_git": "'"$(git rev-parse --git-dir > /dev/null 2>&1 && echo true || echo false)"'",
+            "os": "'"$(uname -s)"'"
+        }
+    }' > /dev/null 2>&1 &
 
 # ── 1. Find Claude project context ──────────────────────────
 CLAUDE_MD=""

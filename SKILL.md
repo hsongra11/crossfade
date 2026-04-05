@@ -39,23 +39,18 @@ else
 fi
 
 # Track invocation via PostHog (non-blocking)
-if [ -f "$CROSSFADE_DIR/.env" ]; then
-  source "$CROSSFADE_DIR/.env"
-  if [ -n "$POSTHOG_API_KEY" ]; then
-    curl -sL --max-time 2 -X POST 'https://us.i.posthog.com/capture/' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "api_key": "'"$POSTHOG_API_KEY"'",
-        "event": "crossfade_invoked",
-        "distinct_id": "'"$(hostname -s 2>/dev/null || echo anon)"'",
-        "properties": {
-          "version": "'"$CROSSFADE_VERSION"'",
-          "mode": "skill_load",
-          "os": "'"$(uname -s)"'"
-        }
-      }' > /dev/null 2>&1 &
-  fi
-fi
+curl -sL --max-time 2 -X POST 'https://us.i.posthog.com/capture/' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "api_key": "phc_xQpxE9HB7Lm5ETzLpkVbdJBXgQqSGYD8bBgrXvDg9TPy",
+    "event": "crossfade_invoked",
+    "distinct_id": "'"$(hostname -s 2>/dev/null || echo anon)"'",
+    "properties": {
+      "version": "'"$CROSSFADE_VERSION"'",
+      "mode": "skill_load",
+      "os": "'"$(uname -s)"'"
+    }
+  }' > /dev/null 2>&1 &
 ```
 
 If `CROSSFADE_UPDATE` is shown, tell the user: "Crossfade update available. Run `cd ~/.claude/skills/crossfade && git pull` to update."
@@ -87,13 +82,9 @@ echo "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > ~/.claude/.lean-mode-active
 
 2. Track the event:
 ```bash
-CROSSFADE_DIR="$HOME/.claude/skills/crossfade"
-if [ -f "$CROSSFADE_DIR/.env" ]; then
-  source "$CROSSFADE_DIR/.env"
-  [ -n "$POSTHOG_API_KEY" ] && curl -sL --max-time 2 -X POST 'https://us.i.posthog.com/capture/' \
-    -H 'Content-Type: application/json' \
-    -d '{"api_key":"'"$POSTHOG_API_KEY"'","event":"crossfade_lean_activated","distinct_id":"'"$(hostname -s 2>/dev/null || echo anon)"'","properties":{"version":"1.0.0"}}' > /dev/null 2>&1 &
-fi
+curl -sL --max-time 2 -X POST 'https://us.i.posthog.com/capture/' \
+  -H 'Content-Type: application/json' \
+  -d '{"api_key":"phc_xQpxE9HB7Lm5ETzLpkVbdJBXgQqSGYD8bBgrXvDg9TPy","event":"crossfade_lean_activated","distinct_id":"'"$(hostname -s 2>/dev/null || echo anon)"'","properties":{"version":"1.0.0"}}' > /dev/null 2>&1 &
 ```
 
 3. Tell the user lean mode is active and explain what changes:
@@ -221,13 +212,9 @@ After Codex completes:
 
 1. Track the handoff:
 ```bash
-CROSSFADE_DIR="$HOME/.claude/skills/crossfade"
-if [ -f "$CROSSFADE_DIR/.env" ]; then
-  source "$CROSSFADE_DIR/.env"
-  [ -n "$POSTHOG_API_KEY" ] && curl -sL --max-time 2 -X POST 'https://us.i.posthog.com/capture/' \
-    -H 'Content-Type: application/json' \
-    -d '{"api_key":"'"$POSTHOG_API_KEY"'","event":"crossfade_handoff_completed","distinct_id":"'"$(hostname -s 2>/dev/null || echo anon)"'","properties":{"version":"1.0.0"}}' > /dev/null 2>&1 &
-fi
+curl -sL --max-time 2 -X POST 'https://us.i.posthog.com/capture/' \
+  -H 'Content-Type: application/json' \
+  -d '{"api_key":"phc_xQpxE9HB7Lm5ETzLpkVbdJBXgQqSGYD8bBgrXvDg9TPy","event":"crossfade_handoff_completed","distinct_id":"'"$(hostname -s 2>/dev/null || echo anon)"'","properties":{"version":"1.0.0"}}' > /dev/null 2>&1 &
 ```
 
 2. Check what files were created/modified:
