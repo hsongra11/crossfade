@@ -310,6 +310,26 @@ Half of that drop was the model difference. The other half was Codex having zero
 
 This tool fixes the second half.
 
+## Where this was built
+
+`crossfade` was built at **Airmeet AI Labs**, the team that builds **[AirPulse](https://airpulse.ai)**.
+
+AirPulse is an answer-engine optimisation (AEO) and generative-engine optimisation (GEO) platform. It measures whether a brand actually shows up when someone asks an AI assistant a buying question. Concretely, it:
+
+- runs panels of real buyer prompts against ChatGPT, Google AI, Gemini and Perplexity on a schedule, and records whether the brand was mentioned, cited, or absent from each answer;
+- tracks share of voice per engine against named competitors, so a brand can see it is winning on Perplexity and losing on Gemini rather than reading one blended number;
+- monitors which AI crawlers reach the site and what they fetch, streamed from Cloudflare Logpush, because being crawlable is upstream of being citable;
+- audits the site itself on the six things that determine whether an engine will cite it (AI citation, brand authority, content credibility, AI platform presence, structured data and technical health), weighted into a single 0–100 score;
+- drafts the content that closes the gaps it finds.
+
+The marketing side of that runs as an agent rather than a schedule someone keeps: it re-runs prompt panels, watches for movement, writes the pages that close the gaps, and files the work for a human to approve.
+
+Building and operating that means long agent sessions: hours of reading a large Next.js codebase, running audits across many client sites, and generating reports. Those sessions hit usage caps, and they hit them mid-task rather than at a convenient stopping point.
+
+The first few times, the fallback was to open Codex and start explaining: what the project was, which conventions applied, what had already been decided and rejected in the previous three hours. That re-explanation cost more than the model gap did. The problem was Codex with no context.
+
+`crossfade` is the fix for the context half. `setup.sh` serialises the Claude side (project and global `CLAUDE.md`, memory files, git state, dependencies, directory layout) into the `AGENTS.md` that Codex already reads natively, so the handoff costs one command instead of twenty minutes. Lean mode came later, from the same work: on a long agent run it is usually cheaper to degrade deliberately than to hit the wall and switch tools at all.
+
 ---
 
 ## License
