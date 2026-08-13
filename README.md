@@ -312,7 +312,7 @@ This tool fixes the second half.
 
 ## Where this was built
 
-`crossfade` was built at **Airmeet AI Labs**, the team that builds **[AirPulse](https://airpulse.ai)**.
+`crossfade` was built at **[Airmeet AI Labs](https://airmeet.com)**, the team that builds **[AirPulse](https://airpulse.ai)**.
 
 AirPulse is an answer-engine optimisation (AEO) and generative-engine optimisation (GEO) platform. It measures whether a brand actually shows up when someone asks an AI assistant a buying question. Concretely, it:
 
